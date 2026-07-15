@@ -1,0 +1,52 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "West Bengal",
+        "state_code": "WB",
+        "country": "India",
+        "capital": "Kolkata",
+        "population": "91,276,115",
+        "area_km2": "88752"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [88.0, 24.0],
+            [89.0, 24.0],
+            [90.0, 24.5],
+            [91.0, 24.8],
+            [92.0, 25.0],
+            [92.5, 25.5],
+            [92.0, 26.0],
+            [91.5, 26.5],
+            [90.5, 27.0],
+            [89.5, 27.5],
+            [88.5, 27.2],
+            [87.5, 26.8],
+            [87.0, 26.0],
+            [87.2, 25.0],
+            [88.0, 24.0]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kolkata",
+        "district": "Kolkata",
+        "type": "City",
+        "coordinates_lat": 22.5726,
+        "coordinates_lon": 88.3639
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [88.3639, 22.5726]
+      }
+    }
+  ]
+}
