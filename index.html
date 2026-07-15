@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>West Bengal Monitor AI - Real-time Command Center</title>
+    
+    <!-- CSS Links -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Leaflet Map Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <i class="fas fa-map-location-dot"></i>
+                <span>West Bengal Monitor AI</span>
+            </div>
+        </div>
+        
+        <div class="header-center">
+            <div class="time-display">
+                <span id="current-time">00:00:00</span>
+                <span id="current-date">Loading...</span>
+            </div>
+            <div class="situation-level">
+                <span class="status-indicator" id="status-dot"></span>
+                <span id="situation-text">NORMAL</span>
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <button class="header-btn" id="settings-btn" title="Settings">
+                <i class="fas fa-cog"></i>
+            </button>
+            <button class="header-btn" id="notification-btn" title="Notifications">
+                <i class="fas fa-bell"></i>
+                <span class="badge">0</span>
+            </button>
+            <button class="header-btn" id="profile-btn" title="Profile">
+                <i class="fas fa-user-circle"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="main-container">
+        <!-- LEFT SIDEBAR - Layer Control -->
+        <aside class="left-sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-layer-group"></i> Map Layers</h3>
+                <button class="toggle-sidebar-btn" id="toggle-sidebar">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+            
+            <div class="layers-container">
+                <div class="layer-group">
+                    <h4>Base Maps</h4>
+                    <label class="layer-toggle">
+                        <input type="radio" name="base-map" value="osm" checked>
+                        <span>OpenStreetMap</span>
+                    </label>
+                    <label class="layer-toggle">
+                        <input type="radio" name="base-map" value="satellite">
+                        <span>Satellite</span>
+                    </label>
+                </div>
+                
+                <div class="layer-group">
+                    <h4>Data Layers</h4>
+                    <label class="layer-toggle">
+                        <input type="checkbox" class="data-layer" data-layer="weather" checked>
+                        <span>Weather</span>
+                    </label>
+                    <label class="layer-toggle">
+                        <input type="checkbox" class="data-layer" data-layer="rain-radar">
+                        <span>Rain Radar</span>
+                    </label>
+                    <label class="layer-toggle">
+                        <input type="checkbox" class="data-layer" data-layer="traffic">
+                        <span>Road Traffic</span>
+                    </label>
+                    <label class="layer-toggle">
+                        <input type="checkbox" class="data-layer" data-layer="railway">
+                        <span>Railway Network</span>
+                    </label>
+                </div>
+                
+                <div class="layer-group">
+                    <h4>Facilities</h4>
+                    <label class="layer-toggle">
+                        <input type="checkbox" class="facility-layer" data-facility="hospitals">
+                        <span>Hospitals</span>
+                    </label>
+                    <label class="layer-toggle">
+                        <input type="checkbox" class="facility-layer" data-facility="police">
+                        <span>Police Stations</span>
+                    </label>
+                    <label class="layer-toggle">
+                        <input type="checkbox" class="facility-layer" data-facility="fire">
+                        <span>Fire Stations</span>
+                    </label>
+                    <label class="layer-toggle">
+                        <input type="checkbox" class="facility-layer" data-facility="schools">
+                        <span>Schools</span>
+                    </label>
+                </div>
+                
+                <div class="layer-group">
+                    <h4>Infrastructure</h4>
+                    <label class="layer-toggle">
+                        <input type="checkbox" class="infrastructure-layer" data-infra="highways">
+                        <span>National Highways</span>
+                    </label>
+                    <label class="layer-toggle">
+                        <input type="checkbox" class="infrastructure-layer" data-infra="bridges">
+                        <span>Bridges</span>
+                    </label>
+                    <label class="layer-toggle">
+                        <input type="checkbox" class="infrastructure-layer" data-infra="construction">
+                        <span>Road Construction</span>
+                    </label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CENTER - LIVE MAP -->
+        <div class="center-container">
+            <div class="map-controls">
+                <div class="search-box">
+                    <input type="text" id="map-search" placeholder="Search district, city, location...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="map-buttons">
+                    <button id="zoom-in-btn" title="Zoom In"><i class="fas fa-plus"></i></button>
+                    <button id="zoom-out-btn" title="Zoom Out"><i class="fas fa-minus"></i></button>
+                    <button id="fullscreen-btn" title="Fullscreen"><i class="fas fa-expand"></i></button>
+                    <button id="reset-map-btn" title="Reset Map"><i class="fas fa-home"></i></button>
+                </div>
+            </div>
+            <div id="map" class="map"></div>
+        </div>
+
+        <!-- RIGHT PANEL - Emergency Center -->
+        <aside class="right-panel">
+            <div class="emergency-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Emergency Alerts</h3>
+                <button class="toggle-emergency-btn" id="toggle-emergency">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="emergency-container">
+                <div class="alert-filter">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="critical">Critical</button>
+                    <button class="filter-btn" data-filter="warning">Warning</button>
+                </div>
+                
+                <div class="alerts-list" id="alerts-list">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        Loading alerts...
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- BOTTOM DASHBOARD -->
+    <section class="dashboard">
+        <div class="dashboard-grid">
+            <!-- Row 1 -->
+            <div class="card breaking-news-card">
+                <div class="card-header">
+                    <i class="fas fa-newspaper"></i>
+                    <h3>Breaking News</h3>
+                </div>
+                <div class="card-content" id="breaking-news">
+                    <p class="placeholder">Loading news...</p>
+                </div>
+            </div>
+
+            <div class="card weather-card">
+                <div class="card-header">
+                    <i class="fas fa-cloud"></i>
+                    <h3>Weather</h3>
+                </div>
+                <div class="card-content" id="weather-info">
+                    <p class="placeholder">Loading weather...</p>
+                </div>
+            </div>
+
+            <div class="card ai-summary-card">
+                <div class="card-header">
+                    <i class="fas fa-brain"></i>
+                    <h3>AI Summary</h3>
+                </div>
+                <div class="card-content" id="ai-summary">
+                    <p class="placeholder">Analyzing data...</p>
+                </div>
+            </div>
+
+            <div class="card market-card">
+                <div class="card-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Share Market</h3>
+                </div>
+                <div class="card-content" id="market-info">
+                    <p class="placeholder">Loading market...</p>
+                </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="card traffic-card">
+                <div class="card-header">
+                    <i class="fas fa-car"></i>
+                    <h3>Road Traffic</h3>
+                </div>
+                <div class="card-content" id="traffic-info">
+                    <p class="placeholder">Loading traffic...</p>
+                </div>
+            </div>
+
+            <div class="card railway-card">
+                <div class="card-header">
+                    <i class="fas fa-train"></i>
+                    <h3>Railway Status</h3>
+                </div>
+                <div class="card-content" id="railway-info">
+                    <p class="placeholder">Loading railway...</p>
+                </div>
+            </div>
+
+            <div class="card fuel-price-card">
+                <div class="card-header">
+                    <i class="fas fa-gas-pump"></i>
+                    <h3>Fuel Price</h3>
+                </div>
+                <div class="card-content" id="fuel-price">
+                    <p class="placeholder">Loading fuel prices...</p>
+                </div>
+            </div>
+
+            <div class="card government-card">
+                <div class="card-header">
+                    <i class="fas fa-building"></i>
+                    <h3>Government Updates</h3>
+                </div>
+                <div class="card-content" id="government-updates">
+                    <p class="placeholder">Loading updates...</p>
+                </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="card rain-radar-card">
+                <div class="card-header">
+                    <i class="fas fa-cloud-rain"></i>
+                    <h3>Rain Radar</h3>
+                </div>
+                <div class="card-content" id="rain-radar">
+                    <p class="placeholder">Loading radar...</p>
+                </div>
+            </div>
+
+            <div class="card aqi-card">
+                <div class="card-header">
+                    <i class="fas fa-wind"></i>
+                    <h3>Air Quality Index</h3>
+                </div>
+                <div class="card-content" id="aqi-info">
+                    <p class="placeholder">Loading AQI...</p>
+                </div>
+            </div>
+
+            <div class="card live-news-card">
+                <div class="card-header">
+                    <i class="fas fa-tv"></i>
+                    <h3>Live News TV</h3>
+                </div>
+                <div class="card-content" id="live-news">
+                    <p class="placeholder">Loading news streams...</p>
+                </div>
+            </div>
+
+            <div class="card analytics-card">
+                <div class="card-header">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Analytics</h3>
+                </div>
+                <div class="card-content" id="analytics">
+                    <p class="placeholder">Loading analytics...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Files -->
+    <script src="js/app.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/weather.js"></script>
+    <script src="js/news.js"></script>
+    <script src="js/traffic.js"></script>
+    <script src="js/railway.js"></script>
+    <script src="js/emergency.js"></script>
+    <script src="js/market.js"></script>
+    <script src="js/aiSummary.js"></script>
+    <script src="js/analytics.js"></script>
+</body>
+</html>
